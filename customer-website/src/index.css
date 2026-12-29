@@ -1,0 +1,185 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap");
+@import "tailwindcss";
+
+:root {
+  font-family: "DM Sans", sans-serif;
+  color: #17382f;
+  background: #fbf8f2;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+.font-serif {
+  font-family: "Playfair Display", serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+}
+
+.announcement-window {
+  overflow: hidden;
+}
+
+.announcement-track {
+  display: flex;
+  width: max-content;
+  animation: announcement-marquee 30s linear infinite;
+  will-change: transform;
+}
+
+.announcement-window:hover .announcement-track,
+.announcement-window:focus-within .announcement-track {
+  animation-play-state: paused;
+}
+
+.card-hover {
+  transition: transform 260ms ease, box-shadow 260ms ease, border-color 260ms ease;
+}
+
+.scroll-card {
+  opacity: 0;
+  filter: blur(4px);
+  transform: translateY(24px) scale(0.98);
+  transition:
+    opacity 650ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 650ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 650ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.scroll-card.is-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0) scale(1);
+}
+
+.scroll-card.is-visible:hover {
+  transform: translateY(-4px) scale(1);
+  box-shadow: 0 20px 55px rgba(23, 56, 47, 0.12);
+  transition: transform 260ms ease, box-shadow 260ms ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 55px rgba(23, 56, 47, 0.12);
+}
+
+.scroll-section {
+  transition:
+    opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 700ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.has-scroll-reveal .card-hover:not(.is-visible),
+html.has-scroll-reveal .scroll-section:not(.is-visible) {
+  opacity: 0;
+  filter: blur(4px);
+  pointer-events: none;
+  transform: translateY(30px) scale(0.985);
+}
+
+.card-hover.is-visible,
+.scroll-section.is-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
+
+.card-hover.is-visible:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 55px rgba(23, 56, 47, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-hover,
+  .card-hover:hover {
+    transform: none;
+    transition: none;
+  }
+
+  .scroll-card {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+  }
+
+  .scroll-section {
+    transition: none;
+  }
+
+  html.has-scroll-reveal .card-hover:not(.is-visible),
+  html.has-scroll-reveal .scroll-section:not(.is-visible) {
+    opacity: 1;
+    filter: none;
+    pointer-events: auto;
+    transform: none;
+  }
+}
+
+@keyframes hero-image-reveal {
+  from {
+    opacity: 0.45;
+    transform: scale(1.09);
+  }
+  to {
+    opacity: 0.85;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes hero-content-reveal {
+  from {
+    opacity: 0;
+    transform: translate(24px, 8px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes hero-carousel-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes announcement-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.hero-slide-image {
+  opacity: 0.85;
+  animation: hero-image-reveal 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-slide-content {
+  animation: hero-content-reveal 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-carousel-progress {
+  animation: hero-carousel-progress 2200ms linear both;
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide-image,
+  .hero-slide-content,
+  .hero-carousel-progress,
+  .announcement-track {
+    animation: none;
+  }
+}
